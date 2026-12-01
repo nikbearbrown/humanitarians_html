@@ -57,7 +57,7 @@ export const projectGroups: ProjectGroup[] = [
     id: "marketing", name: "Marketing", href: "/jung-ai",
     intro: "Humanitarians AI marketing projects.",
     projects: [
-      { name: "Jung AI", slug: "jung-ai", href: "/jung-ai", description: "Jung AI is a Humanitarians AI marketing project named after Carl Jung.", tiers: [] },
+      { name: "Jung AI", slug: "jung-ai", href: "/jung-ai", description: "Archetype detection for brand copy. Jung AI scores your copy against the 12 Jungian brand archetypes, shows the top two with confidence, and tells you whether the personality is single, mixed or confused.", tiers: [] },
     ],
   },
 ]
