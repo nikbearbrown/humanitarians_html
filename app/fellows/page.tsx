@@ -162,6 +162,30 @@ export default function FellowsPage() {
               <p className="text-muted-foreground">Your renewal report links to your weekly records; it doesn&apos;t replace them. To be renewed, you also need a clear plan for your research. Request the renewal at least one week before your agreement ends, with your Project Manager on CC. See <a href="#requesting-a-renewal" className="underline underline-offset-4 text-foreground hover:text-primary">Requesting a Renewal</a> below.</p>
             </section>
 
+            <section aria-labelledby="frictional-pm" className="mb-6 rounded-lg border bg-background p-4 md:p-6">
+              <h3 id="frictional-pm" className="scroll-mt-24 text-lg font-bold mb-3">Frictional PM: Make your work verifiable</h3>
+              <p className="text-muted-foreground mb-4">
+                <strong className="text-foreground">Everyone must run a Frictional audit on their own work each week before posting their report.</strong>{" "}
+                <a href="https://github.com/nikbearbrown/frictional" className="underline underline-offset-4 text-foreground hover:text-primary">Frictional</a>{" "}
+                is a tool that gathers evidence from project files, Git history, and work logs. Run{" "}
+                <code className="text-sm break-words">./frictional audit /path/to/project --out /path/to/audit-output</code>{" "}
+                and use the results to fix missing links and clarify what someone else can verify.
+              </p>
+              <p className="text-muted-foreground mb-4">
+                <a href="https://github.com/nikbearbrown/frictional-pm" className="underline underline-offset-4 text-foreground hover:text-primary">Frictional PM</a>{" "}
+                uses that evidence to review weekly Fellows updates. The agents don&apos;t simply repeat the report: they follow the links, inspect the relevant code or deliverables, and check whether the evidence supports what you say you did. They identify what they could verify, what they couldn&apos;t, and what to follow up on. Professor Bear receives a detailed private weekly report so he can track project progress. The private copy records what was available at review time; editing GitHub later does not overwrite it.
+              </p>
+              <ul className="list-disc space-y-2 pl-6 mb-4 text-muted-foreground marker:text-primary">
+                <li>Name the week, project, Project Manager, and your own contribution. Link to your dated Frictional log and weekly presentation slides, or state the presentation status.</li>
+                <li>For each claim, link to the exact commit, pull request, file, test result, or other deliverable. Point to the relevant part and say what it shows. A repo homepage or a claim in your slides is not evidence by itself.</li>
+                <li>Check that reviewers can open the links. If evidence is restricted, arrange access with your Project Manager instead of publishing sensitive material. If you backfill a report, give both the week the work happened and the date you posted it.</li>
+              </ul>
+              <p className="text-muted-foreground mb-0">
+                <strong className="text-foreground">If the agents can&apos;t find or inspect the evidence, Professor Bear can&apos;t verify the work from your report either.</strong>{" "}
+                That is a gap to fix, not proof that no work happened.
+              </p>
+            </section>
+
             <div className="flex flex-wrap gap-4">
               <PrimaryButton href="mailto:hr@humanitarians.ai">Email hr@humanitarians.ai</PrimaryButton>
               <SecondaryButton href={BRUTALIST_PLAYLIST}>Watch the Brutalist Tutorials</SecondaryButton>
