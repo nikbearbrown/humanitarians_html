@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, ListVideo } from 'lucide-react'
 import VideosBrowser from './VideosBrowser'
 import VideoCard from '@/components/videos/VideoCard'
-import { getAllVideos, getPlaylists, slugByYoutubeId } from '@/lib/video-articles'
+import { getAllVideos, getLatestVideoHighlights, getPlaylists, slugByYoutubeId } from '@/lib/video-articles'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,7 +48,7 @@ export default async function VideosPage() {
   }
 
   const all = getAllVideos()
-  const latest = all.slice(0, 6)
+  const latest = getLatestVideoHighlights()
   const playlists = getPlaylists().filter(p => p.videoIds.length > 0)
   const slugMap = slugByYoutubeId()
 
@@ -58,8 +58,21 @@ export default async function VideosPage() {
         <h1 className="text-4xl font-bold tracking-tighter mb-4">Videos</h1>
         <p className="text-muted-foreground mb-10 max-w-3xl text-lg">
           {all.length} free videos from Humanitarians AI, each published here as a full article with the video on top,
-          chapters, and a transcript. Browse by series or search the whole library.
+          plus chapters and transcripts when available. Browse by series or search the whole library.
         </p>
+
+        {/* Latest */}
+        <section className="mb-14">
+          <div className="flex items-baseline justify-between mb-5">
+            <h2 className="text-2xl font-bold tracking-tight">Latest</h2>
+            <Link href="/videos/library" className="text-sm font-medium inline-flex items-center gap-1 hover:underline">
+              View library <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {latest.map(v => <VideoCard key={v.id} video={v} />)}
+          </div>
+        </section>
 
         {/* Series */}
         <section className="mb-14">
@@ -89,19 +102,6 @@ export default async function VideosPage() {
                 </Link>
               )
             })}
-          </div>
-        </section>
-
-        {/* Latest */}
-        <section className="mb-14">
-          <div className="flex items-baseline justify-between mb-5">
-            <h2 className="text-2xl font-bold tracking-tight">Latest</h2>
-            <Link href="/videos/library" className="text-sm font-medium inline-flex items-center gap-1 hover:underline">
-              View library <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {latest.map(v => <VideoCard key={v.id} video={v} />)}
           </div>
         </section>
 

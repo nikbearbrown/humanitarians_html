@@ -8,7 +8,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.humanitarians.
 
 export const metadata: Metadata = {
   title: 'Video Library — every Humanitarians AI video, with articles | Humanitarians AI',
-  description: 'Browse and search every Humanitarians AI video. Each one has a written article, chapters, and a transcript.',
+  description: 'Browse and search every Humanitarians AI video. Each one has a watch page with a write-up, chapters and a transcript when available.',
   alternates: { canonical: `${BASE_URL}/videos/library` },
 }
 
@@ -26,7 +26,7 @@ export default function VideoLibraryPage() {
         </nav>
         <h1 className="text-4xl font-bold tracking-tighter">Video library</h1>
         <p className="mb-8 mt-3 max-w-3xl text-lg text-muted-foreground">
-          Every video from the Humanitarians AI channel, newest first. Each one opens as a full article with the video on top, chapters, and a searchable transcript.
+          Every video from the Humanitarians AI channel, newest first. Each one opens on a watch page, with chapters and a transcript when available.
         </p>
         <LibraryBrowser items={items} playlists={playlists} />
       </div>

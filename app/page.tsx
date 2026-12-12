@@ -2,6 +2,8 @@ import PrimaryButton from "@/components/ui/primary-button"
 import SecondaryButton from "@/components/ui/secondary-button"
 import { Book, Code, Music, MessageSquare } from "lucide-react"
 import Link from "next/link"
+import VideoCard from "@/components/videos/VideoCard"
+import { getLatestVideoHighlights } from "@/lib/video-articles"
 
 const COURSES = [
   {
@@ -288,6 +290,20 @@ export default function Home() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="latest-videos" className="w-full border-t py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="latest-videos" className="text-3xl font-bold tracking-tight">Latest videos</h2>
+            <Link href="/videos" className="text-sm font-medium underline underline-offset-4">
+              Browse the video library
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {getLatestVideoHighlights(6).map(video => <VideoCard key={video.id} video={video} />)}
           </div>
         </div>
       </section>

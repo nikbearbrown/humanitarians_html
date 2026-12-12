@@ -13,6 +13,7 @@ export interface VideoRecord {
   title: string
   description: string
   uploadDate: string | null
+  publishedAt?: string
   duration: number
   durationISO: string
   durationLabel: string
@@ -69,6 +70,17 @@ const BY_ID = new Map(VIDEOS.map(v => [v.id, v]))
 const PLAYLIST_BY_SLUG = new Map(PLAYLISTS.map(p => [p.slug, p]))
 
 export function getAllVideos(): VideoRecord[] { return VIDEOS }
+
+/** Avoid giving two tiles to exact-title variants; the full library retains each upload. */
+export function getLatestVideoHighlights(limit = 6): VideoRecord[] {
+  const seen = new Set<string>()
+  return VIDEOS.filter(video => {
+    const key = video.title.replace(/^\W+/, '').trim().toLowerCase()
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  }).slice(0, limit)
+}
 export function getVideoBySlug(slug: string): VideoRecord | undefined { return BY_SLUG.get(slug) }
 export function getVideoById(id: string): VideoRecord | undefined { return BY_ID.get(id) }
 export function getPlaylists(): PlaylistRecord[] { return PLAYLISTS }
