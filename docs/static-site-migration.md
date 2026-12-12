@@ -11,21 +11,18 @@ separated or explicitly retired.
   `data/youtube/` and `content/videos/`. The homepage and the Videos page show
   the latest public uploads from that catalog. The video browser runs in the
   visitor's browser. The player still loads from YouTube when a visitor opens it.
-- The Videos landing page is the exception: its Featured collection also
-  queries Neon. The public videos API is a separate read path.
+- The Videos landing page prerenders the published Featured snapshot in
+  `data/youtube/featured.json`. It does not connect to Neon at build time or
+  when visitors browse, search, or filter. The compatibility endpoint
+  `/api/videos` reads the same file and applies query parameters in memory.
 - The sitemap is prebuilt, but it still reads Neon during the build.
 - The main public Fellows program guide is separate from the retired ledger.
 
 ## Release order
 
-1. **Finish the video section.** Take a read-only export of public featured
-   videos, tags, and pin order into a reviewed file. Build `/videos` from that
-   file. Keep `/api/videos` on the same file until usage confirms that it can
-   be retired. Add a maintainer-run sync of the official YouTube uploads catalog
-   after publication, with a reviewable diff. Publish only videos that are
-   public, processed, and not future-dated; keep the previous catalog if the
-   refresh fails. Backfill series and captions from their sources, not from
-   inferred titles or generated transcripts.
+1. **Video listing cutover.** The public video catalog and the Featured
+   collection are now file-backed. Keep `/api/videos` for existing callers.
+   Maintain the two inputs separately; see the publishing workflow below.
 2. **Prerender public pages that already use repository files.** Remove
    unnecessary request-time rendering from the public Fellows guide and the
    file-backed Books, Dev, Reports, Talks, and AI+1 pages. Enumerate the existing
@@ -53,6 +50,51 @@ separated or explicitly retired.
    and scheduled publishing separately before touching shared tables or Neon.
    No backfill, record deletion, database removal, or billing change is part
    of the video release.
+
+## Updating the video section
+
+**New YouTube uploads:** Pass a reviewed YouTube Data API `videos.list` export to
+`scripts/youtube/import-public-uploads.py` (see its `--help`). It imports only
+new, processed, public uploads that have already been published. Existing
+article files, video IDs and slugs do not change. If no new uploads qualify,
+do not deploy anything. Preserve the existing calendar dates, playlists, and
+caption provenance.
+
+**Featured changes:** Admin edits stay in Neon as an editorial source. They
+become visible in Featured only after the next reviewed snapshot deployment.
+From an authorized, production-linked checkout, use a read-only connection to
+capture only the seven public fields, excluding unpublished rows:
+
+```sh
+node scripts/youtube/snapshot-featured.mjs /path/to/new-featured.json
+```
+
+Review the file against the previous snapshot (pins, tags, counts, removals)
+before replacing `data/youtube/featured.json`. Never attach a production DB to
+a preview or publish DB credentials. Public builds use the committed snapshot,
+not a live DB export. Capturing Featured is unnecessary for an ordinary
+YouTube upload. Run the compatibility tests with
+`node --import tsx --test tests/videos/featured.test.ts`.
+
+### Video-only publishing, without rebuilding old pages
+
+The current importer is incremental at the source, but `next build` still
+renders every watch route returned by `generateStaticParams`. This release
+does not change that build behavior. Do not mistake caching or an append-only
+catalog diff for an incremental static deployment.
+
+To make frequent releases truly incremental, use a separately published static
+video artifact store behind the existing URLs. Bootstrap once from the current
+watch pages; subsequent jobs write HTML and metadata only for newly published
+slugs, explicit corrections, or removals. Refresh the latest list, search index,
+affected series, and video sitemap from the same manifest. Treat existing
+articles and their embedded links as stable; do not inject a fresh catalog-wide
+recommendation list into every old file. Publish a new version of the manifest
+only after the new artifacts pass checks; keep the previous manifest for
+rollback. No database credentials are needed to serve these files. Turn this
+on only after verifying that a one-video release writes one new watch page,
+updates its indexes, preserves every old URL, and never exposes a private or
+scheduled upload.
 
 ## Release checks
 

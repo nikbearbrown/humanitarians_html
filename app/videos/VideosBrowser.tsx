@@ -7,19 +7,11 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Search, X, Pin, ChevronLeft, ChevronRight } from 'lucide-react'
 
-interface Video {
-  id: string
-  title: string
-  description: string | null
-  youtube_id: string
-  tags: string[]
-  pinned: boolean
-  published_at: string | null
-}
+import type { FeaturedVideo } from '@/lib/featured-video-query'
 
 const PAGE_SIZE = 10
 
-export default function VideosBrowser({ pinned, videos, slugMap = {} }: { pinned: Video[]; videos: Video[]; slugMap?: Record<string, string> }) {
+export default function VideosBrowser({ pinned, videos, slugMap = {} }: { pinned: FeaturedVideo[]; videos: FeaturedVideo[]; slugMap?: Record<string, string> }) {
   const [query, setQuery] = useState('')
   const [activeTag, setActiveTag] = useState<string | null>(null)
   const [page, setPage] = useState(1)

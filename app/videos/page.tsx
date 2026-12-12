@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { sql } from '@/lib/db'
+import { featuredVideos } from '@/lib/featured-videos'
 import Link from 'next/link'
 import { ArrowRight, ListVideo } from 'lucide-react'
 import VideosBrowser from './VideosBrowser'
 import VideoCard from '@/components/videos/VideoCard'
 import { getAllVideos, getLatestVideoHighlights, getPlaylists, slugByYoutubeId } from '@/lib/video-articles'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'error'
 
 export const metadata: Metadata = {
   title: 'Videos - Humanitarians AI',
@@ -14,39 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.humanitarians.ai') + '/videos' },
 }
 
-interface Video {
-  id: string
-  title: string
-  description: string | null
-  youtube_id: string
-  tags: string[]
-  pinned: boolean
-  published_at: string | null
-}
-
-export default async function VideosPage() {
-  let pinned: Video[] = []
-  let videos: Video[] = []
-
-  try {
-    const pinnedRows = await sql`
-      SELECT id, title, description, youtube_id, tags, pinned, published_at
-      FROM videos
-      WHERE published = true AND pinned = true
-      ORDER BY published_at DESC
-    `
-    pinned = pinnedRows as unknown as Video[]
-    const videoRows = await sql`
-      SELECT id, title, description, youtube_id, tags, pinned, published_at
-      FROM videos
-      WHERE published = true AND pinned = false
-      ORDER BY published_at DESC
-    `
-    videos = videoRows as unknown as Video[]
-  } catch (err) {
-    console.error('[videos/page] Failed to fetch videos:', err)
-  }
-
+export default function VideosPage() {
+  const { pinned, videos } = featuredVideos
   const all = getAllVideos()
   const latest = getLatestVideoHighlights()
   const playlists = getPlaylists().filter(p => p.videoIds.length > 0)
@@ -105,7 +74,7 @@ export default async function VideosPage() {
           </div>
         </section>
 
-        {/* Curated (database-managed) */}
+        {/* Curated (published snapshot) */}
         {(pinned.length > 0 || videos.length > 0) && (
           <section>
             <h2 className="text-2xl font-bold tracking-tight mb-5">Featured</h2>
