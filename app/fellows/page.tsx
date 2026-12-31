@@ -6,7 +6,7 @@ import { Mail, FlaskConical, MailX, NotebookPen, CalendarDays, FolderGit2, Shiel
 
 export const metadata: Metadata = {
   title: "Fellows Program - Humanitarians AI",
-  description: "Join our global community of talented volunteers dedicated to using AI for humanitarian causes",
+  description: "Unpaid volunteer opportunities in MCP and agentic AI, educational animation, and mentor-recommended special projects.",
 }
 
 export const dynamic = 'force-dynamic'
@@ -22,8 +22,68 @@ export default function FellowsPage() {
         <div className="container px-4 md:px-6 mx-auto max-w-4xl">
           <h1 className="text-3xl font-bold mb-6">Fellows Program</h1>
           <p className="text-xl text-muted-foreground mb-8">
-            Join our global community of talented volunteers dedicated to using AI for humanitarian causes. The Fellows Program offers hands-on experience with cutting-edge AI projects, professional development, and networking opportunities with like-minded innovators committed to positive impact.
+            The Humanitarians AI Fellows Program is an unpaid, volunteer-only program for people who want to contribute to humanitarian AI projects. Fellows build real artifacts, document their contributions, and learn through practical work.
           </p>
+
+          <aside aria-labelledby="volunteer-only" className="p-6 md:p-8 border-2 border-primary rounded-lg bg-muted dark:bg-neutral-900 mb-8">
+            <h2 id="volunteer-only" className="text-2xl font-bold mb-3">Unpaid volunteering only</h2>
+            <p className="text-lg mb-3"><strong>Every Fellows role is unpaid, at-will volunteering. These are not paid jobs, employment offers, or STEM OPT positions.</strong></p>
+            <p className="text-muted-foreground mb-3">Humanitarians AI does not sponsor immigration status or provide STEM OPT agreements or training plans. We may provide a volunteer agreement for someone on regular OPT, but the agreement does not establish eligibility or guarantee compliance. Confirm your individual requirements with your school&apos;s designated international student office before starting.</p>
+            <p className="font-semibold">There are two open project tracks. Special projects are available only through a mentor recommendation and approval.</p>
+          </aside>
+
+          <section id="project-tracks" aria-labelledby="project-tracks-heading" className="scroll-mt-24 mb-10">
+            <h2 id="project-tracks-heading" className="text-2xl md:text-3xl font-bold mb-3">Choose a volunteer project</h2>
+            <p className="text-muted-foreground mb-6">New applicants can express interest in either of the two open tracks. Professor Nik Bear Brown is the project manager for these tracks. Assignments begin after approval and an active volunteer agreement.</p>
+            <div className="grid gap-5">
+              <article className="rounded-lg border border-l-4 border-l-primary p-5 md:p-7 bg-muted dark:bg-neutral-900">
+                <p className="text-sm font-semibold text-primary mb-2">Open to applicants · Agentic Engineer</p>
+                <h3 className="text-xl md:text-2xl font-bold mb-3">MCP and Agentic AI Project</h3>
+                <p className="mb-4 text-muted-foreground">Help build and improve evidence-backed datasets and tools for AI agents. The Model Context Protocol (MCP) provides a standard interface for agents to use external tools and data. Learn to collect information, verify it against authoritative sources, and develop agentic workflows for finding and checking data rather than accepting an agent&apos;s output at face value.</p>
+                <ul className="list-disc space-y-2 pl-6 mb-4 text-muted-foreground marker:text-primary">
+                  <li>Collect, clean, structure, deduplicate, and verify public-source data with provenance and dates.</li>
+                  <li>Use agents for discovery, extraction, verification, and review; document what the agent did and what you checked.</li>
+                  <li>Improve MCP server tools, schemas, tests, documentation, and sample queries; distinguish verified results from unknowns.</li>
+                  <li>Current and planned data workstreams include Jobs, Physics, Biology, Experiential AI, MBA, Courses, and Talent MCP; related skills and research-opportunity data are also being developed. Workstreams are assigned by the PM; not every dataset has a deployed MCP server.</li>
+                </ul>
+                <p className="font-semibold mb-2">Explore existing projects</p>
+                <ul className="list-disc space-y-2 pl-6 text-sm marker:text-primary">
+                  <li><a href="https://github.com/nikbearbrown/humanitarians-jobs-mcp" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Humanitarians Jobs MCP — server, examples, and documentation</a></li>
+                  <li><a href="https://github.com/nikbearbrown/jobs-mcp-dataset" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Jobs MCP Dataset — public records, schemas, coverage and sources</a></li>
+                  <li><a href="https://jobs.humanitarians.ai/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Humanitarians AI Jobs — career research application</a></li>
+                  <li>Related reference materials for developing future MCP data: <a href="https://github.com/nikbearbrown/physics-with-llms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Physics with LLMs</a>, <a href="https://github.com/nikbearbrown/biology-bundle-with-llms" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Biology with LLMs</a>, and <a href="https://github.com/nikbearbrown/ai-for-education" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">AI for Education</a>.</li>
+                </ul>
+              </article>
+              <article className="rounded-lg border border-l-4 border-l-primary p-5 md:p-7 bg-muted dark:bg-neutral-900">
+                <p className="text-sm font-semibold text-primary mb-2">Open to applicants · Design Engineer</p>
+                <h3 className="text-xl md:text-2xl font-bold mb-3">Lyrical Literacy Claude Animate Project</h3>
+                <p className="mb-4 text-muted-foreground">Explore agentic approaches to educational animation. Lyrical Literacy pairs story, music, and animation to encourage engagement with reading and learning. Claude Animate is our agent-assisted production workflow for constructing editable, reusable scenes and puppets in Blender, testing motion, and producing educational films.</p>
+                <ul className="list-disc space-y-2 pl-6 mb-4 text-muted-foreground marker:text-primary">
+                  <li>Develop storyboards, character references, reusable 3D models, rigs, props, and environments.</li>
+                  <li>Use Claude and other approved tools to construct and revise animations; inspect frames, movement, timing, accessibility, and educational or scientific accuracy.</li>
+                  <li>Keep native source files, test evidence, and a dated record of your own decisions and contributions. Document what failed as well as what worked.</li>
+                  <li>Work may include reading and language-learning films, story-poems, and science explainers. Heavy rendering uses approved shared compute resources when available.</li>
+                </ul>
+                <p className="font-semibold mb-2">Watch examples of the workflow</p>
+                <ul className="list-disc space-y-2 pl-6 text-sm marker:text-primary">
+                  <li><a href="https://youtu.be/M_SJZWZaVuc" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Dorothy and Toto: From Pictures to 3D Puppets</a></li>
+                  <li><a href="https://youtu.be/cJayTIzl9Ec" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">The Making of Four Small Feet Through Oz</a></li>
+                  <li><a href="https://youtu.be/aLzyhsMGUXc" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">Alice in Wonderland: Down the Rabbit-Hole — motion prototyping</a></li>
+                  <li><a href="https://youtu.be/lqbNUBEbMV8" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">What Is a Nucleosome? — educational science animation</a></li>
+                </ul>
+              </article>
+              <article className="rounded-lg border p-5 md:p-7 bg-muted dark:bg-neutral-900">
+                <p className="text-sm font-semibold mb-2">Mentor recommendation required · Not a general opening</p>
+                <h3 className="text-xl md:text-2xl font-bold mb-3">Special Projects</h3>
+                <p className="text-muted-foreground">Special projects are mentor-led, project-specific volunteer assignments. They are not generally open to applicants. A mentor must recommend you for an identified project with a project manager, defined work, and supervision, and HR must approve the assignment. Our broader project directory is not a list of open volunteer positions.</p>
+              </article>
+            </div>
+            <div className="mt-6 p-5 rounded-lg border bg-background dark:bg-neutral-800">
+              <h3 className="font-bold text-lg mb-2">One-month initial volunteer agreement</h3>
+              <p className="text-muted-foreground mb-3">For both open tracks, attend Professor Bear&apos;s mandatory Friday office hours, bring your work and questions, complete assigned tasks, and document your weekly progress. The first month is a review of attendance and documented contributions. Renewal is not automatic; it depends on the work and attendance you can demonstrate.</p>
+              <p className="text-muted-foreground">To express interest, email <a href="mailto:hr@humanitarians.ai" className="font-semibold underline underline-offset-4 hover:text-primary">hr@humanitarians.ai</a> with your preferred track, resume, and relevant GitHub, LinkedIn, or portfolio links.</p>
+            </div>
+          </section>
 
           {/* Professor Bear is not HR */}
           <div role="note" aria-labelledby="not-hr-heading" className="p-6 md:p-8 border-2 border-primary rounded-lg bg-muted dark:bg-neutral-900 mb-8">
@@ -50,11 +110,11 @@ export default function FellowsPage() {
           <section aria-labelledby="start-here"className="p-6 md:p-8 border border-l-4 border-l-primary rounded-lg bg-muted dark:bg-neutral-900 mb-8">
             <h2 id="start-here" className="scroll-mt-24 text-2xl font-bold mb-4">Start here</h2>
             <ol className="list-decimal space-y-4 pl-6 text-muted-foreground marker:text-primary break-words">
-              <li><strong className="text-foreground">Know your Project Manager.</strong> This is the person you report to every week. You&apos;re told who it is when you join your group. CC them on every renewal request. If you&apos;re not sure who it is, email <a href="mailto:hr@humanitarians.ai" className="underline underline-offset-4 text-foreground hover:text-primary">hr@humanitarians.ai</a> before you start work.</li>
+              <li><strong className="text-foreground">Know your Project Manager.</strong> Professor Bear is the PM for the two open tracks; mentor-recommended special projects have an assigned PM. This is the person you report to every week. CC them on every renewal request. If you&apos;re not sure who it is, email <a href="mailto:hr@humanitarians.ai" className="underline underline-offset-4 text-foreground hover:text-primary">hr@humanitarians.ai</a> before you start work.</li>
               <li><strong className="text-foreground">Set up your fellows folder.</strong> In the <a href={FELLOWS_REPO} className="underline underline-offset-4 text-foreground hover:text-primary">fellows repository</a>, create <code className="text-sm break-all">fellows/first-name-last-initial/</code>. Each piece of work gets its own dated folder inside it: <code className="text-sm break-all">YYYY-MM-DD-slug/</code>.<p className="mt-2"><strong className="text-foreground">Use lowercase kebab case for files and folders.</strong> Use lowercase letters and numbers, with single hyphens between words. Keep the file extension lowercase. Do not use spaces, underscores, or punctuation other than the dot before the extension and hyphens between words. For example: <code className="text-sm break-all">2026-12-14-weekly-report/report.md</code>. Keep required filenames such as <code className="text-sm">README.md</code> and <code className="text-sm">FRICTIONAL.md</code> exactly as written. Windows users need to be able to check out the whole shared repository.</p></li>
-              <li><strong className="text-foreground">Document your work every week. It&apos;s your evidence for OPT.</strong> That means 20 hours of documented work, two Brutalist videos, a Frictional log entry in each folder you worked in, your code committed to your project&apos;s repository, and your weekly presentation deck. The full list, and why it has to be weekly, is under <a href="#reporting-requirements" className="underline underline-offset-4 text-foreground hover:text-primary">Reporting requirements</a>.</li>
-              <li><strong className="text-foreground">Come to your weekly team meeting prepared.</strong> Meet with your team at least once a week and present your work as an HTML slide deck. Missing meetings and showing up unprepared are not OK. Starting December 1, 2026, upload each week&apos;s deck to your fellows folder.</li>
-              <li><strong className="text-foreground">Make every video open from a direct link.</strong> Post each video somewhere it opens from a direct link, and check that anyone with the link can view it.</li>
+              <li><strong className="text-foreground">Document your volunteer work every week.</strong> Record your hours, actual contributions, two relevant videos, a Frictional log entry in each folder you worked in, project artifacts and commits, and your weekly presentation deck. The full list, and why it has to be weekly, is under <a href="#reporting-requirements" className="underline underline-offset-4 text-foreground hover:text-primary">Reporting requirements</a>.</li>
+              <li><strong className="text-foreground">Come to your weekly team meeting prepared.</strong> Mandatory Friday office hours for the two open tracks; special projects follow their PM&apos;s meeting schedule. Present your work as an HTML slide deck and bring evidence, questions and next steps. Starting December 1, 2026, upload each week&apos;s deck to your fellows folder.</li>
+              <li><strong className="text-foreground">Make every video open from a direct link.</strong> Check that your assigned reviewers can open your work. Keep private or sensitive material restricted; do not publish it simply to meet a reporting requirement.</li>
               <li><strong className="text-foreground">Track your own end date.</strong> Request your renewal at least seven days before your agreement ends. No one will remind you. See <a href="#requesting-a-renewal" className="underline underline-offset-4 text-foreground hover:text-primary">Requesting a renewal</a>.</li>
             </ol>
           </section>
@@ -107,18 +167,7 @@ export default function FellowsPage() {
           <div className="p-6 md:p-8 border border-l-4 border-l-primary rounded-lg bg-muted dark:bg-neutral-900 mb-8">
             <h2 className="text-2xl font-bold mb-4">Joining Humanitarians AI</h2>
             <p className="text-muted-foreground mb-6">
-              Unless you are invited onto a specific project, every new Fellow starts with a{" "}
-              <strong className="text-foreground">one-month trial letter</strong> working on the Brutalist project.
-              Watching the{" "}
-              <a
-                href={BRUTALIST_PLAYLIST}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4 text-foreground hover:text-primary"
-              >
-                Brutalist (Film as Code) tutorials
-              </a>{" "}
-              is encouraged.
+              Choose one of the <a href="#project-tracks" className="underline underline-offset-4 text-foreground hover:text-primary">two open volunteer tracks</a>. New Fellows begin with a <strong className="text-foreground">one-month initial volunteer agreement</strong>. Special projects require a mentor recommendation and approval. For the open tracks, attend mandatory Friday office hours and demonstrate assigned work through dated evidence. The Brutalist tutorials remain a useful resource for documenting and explaining your work; there is no separate default Brutalist trial project.
             </p>
 
             <div className="flex items-center gap-3 p-4 mb-6 rounded-lg border bg-background dark:bg-neutral-800">
@@ -138,25 +187,21 @@ export default function FellowsPage() {
               <h3 id="reporting-requirements" className="scroll-mt-24 text-lg font-bold mb-3">Reporting requirements</h3>
               <p className="text-muted-foreground mb-4">These are due every week, from your first week to your last.</p>
               <p className="text-muted-foreground mb-4">
-                <strong className="text-foreground">This is your evidence for OPT.</strong> Every week, you document the work you did that week: your hours, your videos, your Frictional log and your code. Together they&apos;re the dated record, made at the time, that your work is real and related to your degree. A record written each week is worth far more than one reconstructed months later, when the specifics are gone. That&apos;s why these are weekly requirements, not something you put together at renewal time.
+                <strong className="text-foreground">This is your evidence of volunteer participation.</strong> Every week, document your actual hours, videos, Frictional log, project artifacts and code where applicable. Together they&apos;re a dated record of the work you actually performed. A record written each week is worth far more than one reconstructed months later, when the specifics are gone. That&apos;s why these are weekly requirements, not something you put together at renewal time.
               </p>
-              <p className="text-muted-foreground mb-6">This record supplements whatever your school&apos;s international student office requires; it doesn&apos;t replace it.</p>
+              <p className="text-muted-foreground mb-6">If you are volunteering on regular OPT, this record supplements whatever your school&apos;s international student office requires; it doesn&apos;t replace it or establish eligibility.</p>
 
               <p className="font-bold mb-3">Due every week</p>
               <ul className="list-disc space-y-3 pl-6 mb-6 text-muted-foreground marker:text-primary">
                 <li><strong className="text-foreground">Hours.</strong> At least 20 hours of work, with a dated record for each week.</li>
-                <li><strong className="text-foreground">Two videos made with Brutalist.</strong> One on any STEM or AI topic you choose, and one progress update on that week&apos;s work. Every week, for your whole fellowship.</li>
+                <li><strong className="text-foreground">Two relevant videos.</strong> One explaining a topic from your project and one documenting that week&apos;s progress. Use Brutalist or an approved explanation and animation workflow; share evidence with your assigned reviewers.</li>
                 <li><strong className="text-foreground">Your Frictional log.</strong> A running diary of what you did that week, including what didn&apos;t work. It isn&apos;t graded, but it is required every week. Add a dated entry to the FRICTIONAL.md in every work folder you worked in that week.</li>
                 <li><strong className="text-foreground">Code in the project repository.</strong> If your project has its own GitHub repository, commit your code there as you work, not in one batch at the end. Your fellows folder holds your Frictional log; link from it to the specific commits or pull requests. Code that exists only in the fellows repository, or only on your own machine, doesn&apos;t count as evidence.</li>
-                <li><strong className="text-foreground">Your weekly team meeting and presentation.</strong> Meet with your team at least once a week and present that week&apos;s work as an HTML slide deck. It is common for people to miss meetings and then show up unprepared to present. Here, that is not OK. <strong className="text-foreground">Starting December 1, 2026, upload each weekly presentation deck to your fellows folder</strong>, in its own dated folder (<code className="text-sm break-all">YYYY-MM-DD-slug/</code>) like every other piece of work. Name the file <code className="text-sm">slides.html</code>: the repository skips files named <code className="text-sm">deck*.html</code>, so a file called <code className="text-sm">deck.html</code> will never be committed.</li>
+                <li><strong className="text-foreground">Your weekly team meeting and presentation.</strong> Attend mandatory Friday office hours for the open tracks, or your special-project PM&apos;s scheduled meeting. Present that week&apos;s actual work as an HTML slide deck and bring links to the evidence. <strong className="text-foreground">Starting December 1, 2026, upload each weekly presentation deck to your fellows folder</strong>, in its own dated folder (<code className="text-sm break-all">YYYY-MM-DD-slug/</code>) like every other piece of work. Name the file <code className="text-sm">slides.html</code>: the repository skips files named <code className="text-sm">deck*.html</code>, so a file called <code className="text-sm">deck.html</code> will never be committed.</li>
               </ul>
 
               <p className="font-bold mb-3">During your trial month</p>
-              <p className="text-muted-foreground mb-4">Your 20 hours break down this way:</p>
-              <ul className="list-disc space-y-3 pl-6 mb-6 text-muted-foreground marker:text-primary">
-                <li>About 10 hours a week reviewing Brutalist videos.</li>
-                <li>10 or more hours a week on your research or project work. These hours can include joining meetings on existing projects.</li>
-              </ul>
+              <p className="text-muted-foreground mb-6">Spend the agreed volunteer hours on assigned project work, relevant learning, and documented review. For the two open tracks, attendance at Friday office hours and meaningful documented contributions during the first month are required for renewal. Missing meetings or failing to deliver assigned work means the agreement will not be renewed.</p>
 
               <p className="font-bold mb-3">Renewals</p>
               <p className="text-muted-foreground">Your renewal report links to your weekly records; it doesn&apos;t replace them. To be renewed, you also need a clear plan for your research. Request the renewal at least one week before your agreement ends, with your Project Manager on CC. See <a href="#requesting-a-renewal" className="underline underline-offset-4 text-foreground hover:text-primary">Requesting a Renewal</a> below.</p>
@@ -270,7 +315,7 @@ export default function FellowsPage() {
                   <tr className="border-t">
                     <td className="p-3">[Date range]</td>
                     <td className="p-3">[Hours worked]</td>
-                    <td className="p-3">[STEM/AI video] · [Progress video]</td>
+                    <td className="p-3">[Project explanation video] · [Progress video]</td>
                     <td className="p-3">[Dated log] · [Presentation deck] · [Project-repository commit or pull request, document, or artifact]</td>
                   </tr>
                 </tbody>
@@ -282,9 +327,7 @@ export default function FellowsPage() {
               dated records of tasks and time worked to document hours. Report gaps honestly.
             </p>
             <p className="text-sm text-muted-foreground">
-              For post-completion OPT, document at least 20 hours of qualifying work per week. Hours alone do not
-              establish full OPT compliance: the work must relate to your degree and meet applicable authorization,
-              reporting, and employment requirements. Humanitarians AI provides agreements for OPT, not STEM OPT.
+              If you are on post-completion OPT, confirm your individual requirements with your school. Document the actual hours, your contributions, and their supervision; hours alone do not establish compliance. Humanitarians AI provides unpaid volunteer agreements for regular OPT only, not STEM OPT.
               Confirm individual requirements with your school&apos;s international student office. See{" "}
               <a href="https://www.ice.gov/doclib/sevis/pdf/opt_policy_guidance_042010.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-primary">SEVP guidance, section 7.2.1</a>.
             </p>
@@ -329,7 +372,7 @@ export default function FellowsPage() {
 
             <h3 className="text-lg font-bold mb-3">What to include with your application</h3>
             <p className="text-muted-foreground mb-6">
-              Please provide a resume, LinkedIn profile, GitHub ID, and/or portfolio link when you apply.
+              Please provide your preferred open track, resume, LinkedIn profile, GitHub ID, and/or portfolio link when you apply. For a special project, include the recommending mentor and assigned project manager; special projects are not open general applications.
             </p>
 
             <h3 className="text-lg font-bold mb-3">Important information for OPT volunteers</h3>
@@ -351,7 +394,7 @@ export default function FellowsPage() {
                 Our business address will appear on your agreement. We do not have a phone number to provide.
               </li>
               <li>
-                This is a part-time, volunteer role. We currently provide agreements for OPT only, not STEM OPT.
+                All roles are unpaid, at-will volunteer positions. We do not provide paid employment, sponsorship, or STEM OPT agreements.
               </li>
               <li>
                 We recommend that you do not perform volunteer work until your agreement is active and your physical
@@ -429,12 +472,12 @@ export default function FellowsPage() {
               Fellows Program
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Join our global community of talented volunteers dedicated to using AI for humanitarian causes.
+              Apply to volunteer in MCP and Agentic AI or Lyrical Literacy Claude Animate. Special projects require a mentor recommendation.
             </p>
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4 justify-center">
-              <PrimaryButton href="/contact">Apply Now</PrimaryButton>
+              <PrimaryButton href="mailto:hr@humanitarians.ai">Apply to Volunteer</PrimaryButton>
               <SecondaryButton href="/projects">View Projects</SecondaryButton>
               <SecondaryButton href="/donate">Support Fellows</SecondaryButton>
             </div>
@@ -453,7 +496,7 @@ export default function FellowsPage() {
                   The Humanitarians AI Fellows Program connects skilled volunteers with meaningful AI projects addressing real-world challenges. Fellows contribute their expertise while gaining valuable experience, mentorship, and professional recognition.
                 </p>
                 <p>
-                  Our structured program ensures accountability through regular documentation, providing verifiable evidence of your contributions for recommendation letters and professional verification. Join our community of innovators using technology to create positive social impact through collaborative, open-source development.
+                  Our structured program maintains evidence of actual, documented volunteer contributions. Reference or verification letters are based on the work that can be reviewed; they are not guaranteed by affiliation.
                 </p>
               </div>
             </section>
@@ -589,9 +632,9 @@ export default function FellowsPage() {
                   </p>
                 </div>
                 <div className="p-6 border rounded-lg">
-                  <h3 className="text-xl font-bold mb-3">Entrepreneurship Pathway</h3>
+                  <h3 className="text-xl font-bold mb-3">Evidence of Contributions</h3>
                   <p className="text-muted-foreground">
-                    Explore opportunities to transform volunteer projects into commercial ventures through our dedicated Entrepreneurship Program, with support for business model development and access to potential investors.
+                    Build a portfolio of verified work, including reviewed code, datasets, diagrams, animation assets, films, tests, and honest accounts of what did not work.
                   </p>
                 </div>
                 <div className="p-6 border rounded-lg">
@@ -612,11 +655,11 @@ export default function FellowsPage() {
           <div className="p-6 md:p-8 border border-l-4 border-l-primary rounded-lg bg-background dark:bg-neutral-800">
             <h2 className="text-2xl font-bold mb-4">Our Projects</h2>
             <p className="text-muted-foreground mb-6">
-              Every project Fellows can join is listed on the{" "}
+              Our two open volunteer tracks are described <a href="#project-tracks" className="underline underline-offset-4 text-foreground hover:text-primary">above</a>. For information about other initiatives, see the{" "}
               <Link href="/projects" className="underline underline-offset-4 text-foreground hover:text-primary">
                 Projects page
               </Link>
-              .
+              . These special projects require a mentor recommendation and approval, and are not generally open.
             </p>
             <PrimaryButton href="/projects">View Projects</PrimaryButton>
           </div>
